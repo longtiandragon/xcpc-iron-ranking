@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>个人打铁榜 · XCPC 2024–2026</title>
+<title>XCPC 个人榜单 · 2024–2026</title>
+<meta name="description" content="2024–2026 赛季 XCPC 个人打铁榜、打铜榜、打银榜、打金榜，按选手、学校及赛站查询比赛战绩。">
 <meta name="color-scheme" content="light">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23fa612f'/%3E%3Cpath d='M4 10h24l-1 5-7 2v3l5 2v2H10v-2l5-2v-3Q7 17 4 10' fill='white'/%3E%3C/svg%3E">
 <style>*{box-sizing:border-box}
@@ -20,7 +21,7 @@ header{background:#fff;border-bottom:1px solid var(--edge)}
 .brand{font:italic 1000 26px/1 "Arial Black",sans-serif;letter-spacing:-1.6px;gap:8px;color:var(--ink)!important}
 .brand svg{width:33px}
 nav{height:100%;gap:32px}
-nav button{height:100%;position:relative;font-weight:600;color:var(--mute)}
+
 nav .current{color:var(--ink)}
 nav .current:after{content:"";position:absolute;left:2px;right:2px;bottom:-1px;height:3px;border-radius:2px;background:var(--orange)}
 .navright{margin-left:auto;gap:24px;font-size:13px}
@@ -201,7 +202,7 @@ footer{flex-wrap:wrap}#paging{justify-content:center;padding:15px}#paging div{ga
 .eyebrow{font-size:13px;line-height:17px}.eyebrow i{width:3px;height:11px}
 #summary span+span{margin-left:10px;padding-left:10px}#summary span{font-size:11px}#summary b{font-size:14px}
 .board{border-inline:0;border-radius:0}.bar{padding:12px;gap:8px}.choices{height:36px;padding:3px}.choices button,.choices button:first-child{font-size:12px;padding:0 9px}
-#siteSelect{min-width:70px;max-width:27%}
+#siteSelect{min-width:79px;max-width:29%}
 .select select,.select:has(#year) select{padding:0 19px 0 7px;font-size:12px}.select .ico:last-child{right:5px;width:12px}
 .select,.search,#export{height:36px}.search{font-size:13px}#export{width:36px}kbd,.awards,.meter span{display:none}
 .rk{width:12%}.who{width:35%}.iron{width:17%}.total{width:14%}.pct{width:16%}.act{width:6%}
@@ -232,7 +233,45 @@ footer{padding:18px 15px;font-size:11px}footer>span:first-child{display:none}
 .eventline .hot{text-align:center}.eventline span:nth-child(5){text-align:right}
 .eventline b{font-size:15px}
 }
-@media(max-width:345px){.choices button,.choices button:first-child{padding-inline:4px;font-size:11px}.select select,.select:has(#year) select{padding-left:5px}.bar{gap:5px;padding-inline:7px}}
+@media(max-width:345px){#siteSelect{min-width:69px}.choices button,.choices button:first-child{padding-inline:4px;font-size:11px}.select select,.select:has(#year) select{padding-left:5px}.bar{gap:5px;padding-inline:7px}}
+
+/* Board navigation and medal finishes */
+body{--metal:#ff6933;--mark:#df4d15;--pale:#fff1ea;--deep:#d43f10;--shine:#ff9f63}
+body[data-board="bronze"]{--metal:#d2844f;--mark:#aa5428;--shine:#f3b582;--pale:#ffe5c5;--deep:#894326}
+body[data-board="silver"]{--metal:#879fbd;--mark:#4c6585;--shine:#becfe4;--pale:#f1f8ff;--deep:#415777}
+body[data-board="gold"]{--metal:#f2ad22;--mark:#a56106;--shine:#ffd161;--pale:#fff2bf;--deep:#a65605}
+nav a{display:inline-flex;align-items:center;height:100%;gap:6px;position:relative;white-space:nowrap;font-weight:600;color:#54637b}
+nav a:hover{color:#101b31}
+nav .current::after,.eyebrow i,.meter .lit{background:var(--metal)}
+nav a[data-board="iron"] .ico{color:#eb531b}
+nav a[data-board="bronze"] .ico{color:#ba673d}
+nav a[data-board="silver"] .ico{color:#758fae}
+nav a[data-board="gold"] .ico{color:#d68c0a}
+nav .ico{width:19px;height:19px;stroke-width:2.1}
+body[data-board="iron"] .medalart,body:not([data-board="iron"]) .heroart:not(.medalart){display:none}
+.eyebrow,th.active button,th.active button .ico,.rk.top,.meter strong,.pmeta>div:first-child b,.eventline .hot{color:var(--mark)}
+body:not([data-board="iron"]) .meter span{width:min(100%,108px);gap:2px;margin-right:5px}
+body:not([data-board="iron"]) .meter i{flex:1;min-width:0;width:auto}
+.meter strong{min-width:1.08em}
+#matchOnly{font-size:12px;line-height:1.5;margin-top:12px;border-radius:7px;padding:5px 10px;border:1px solid #d6dee9;color:#4a5b70}
+#matchOnly:before{content:"";width:12px;height:12px;border-radius:3px;border:1px solid #9aaabb;background:white;line-height:12px}
+#matchOnly[aria-pressed=true]{color:var(--mark);border-color:var(--metal)}
+#matchOnly[aria-pressed=true]:before{content:"✓";background:var(--mark);color:white;border-color:var(--mark)}
+#matchOnly:hover{border-color:var(--metal)}
+@media(min-width:961px) and (max-width:1080px){nav{gap:24px}.nav{gap:36px}}
+@media(max-width:960px){.navright>span{display:none}.nav{gap:28px}nav{gap:22px}}
+@media(max-width:800px){nav{gap:16px}.nav{gap:20px}nav a{font-size:13px;gap:4px}.navright button{font-size:12px}.navright .ico{width:16px}}
+@media(max-width:710px){
+ .nav{height:auto;flex-wrap:wrap;gap:0;padding:0 16px}
+ .navright{display:flex;gap:16px;height:50px}.navright>span{display:inline;font-size:11px}
+ .navright button{font-size:12px;gap:4px}.navright .ico{height:16px;width:16px}
+ nav{order:3;width:100%;height:42px;justify-content:space-between;gap:0}
+ nav .ico{width:16px;height:16px}
+ .nav .brand{height:50px}
+}
+@media(max-width:430px){.nav{padding-inline:13px}.navright{gap:12px}nav a{font-size:12px;gap:3px}nav .ico{width:15px;height:15px}.navright>span{font-size:10px}}
+@media(max-width:358px){nav .ico{display:none}.navright>span{display:none}nav a{font-size:13px}}
+
 </style></head>
 <body>
 <svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
@@ -251,15 +290,22 @@ footer{padding:18px 15px;font-size:11px}footer>span:first-child{display:none}
 <symbol id="i-next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
 <symbol id="i-back" viewBox="0 0 24 24"><path d="m14 5-7 7 7 7"/></symbol>
 <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
+<symbol id="i-medal" viewBox="0 0 24 24"><circle cx="12" cy="15" r="7"/><path d="M8 9 3 2h6l4 6m3 1 5-7h-6l-3 4"/><path d="m12 11 1.2 2.4 2.8.4-2 2 .5 2.7L12 17.2l-2.5 1.3.5-2.7-2-2 2.8-.4Z" stroke="none" fill="currentColor"/></symbol>
 </svg>
 <header><div class="wrap nav">
  <a class="brand" href="#" aria-label="XCPC 榜单首页"><svg width="36" height="33" viewBox="0 0 40 36" aria-hidden="true"><path d="M0 6h13l7 8 7-8h12L25 21l-7 8H5l9-10Z" fill="#f45a27"/><path d="M23 24l6-7 11 12H28Z" fill="#192335"/><path d="M1 29 9 19l-4-5H0l5 5-5 6Z" fill="#fb7038"/></svg>XCPC</a>
- <nav><button id="boardNav" class="current">个人榜单</button><button id="eventsNav">赛站一览</button></nav>
- <div class="navright"><span>更新于 2026.12.25</span><button id="help"><svg class="ico"><use href="#i-help"/></svg>统计说明</button></div>
+ <nav aria-label="切换榜单">
+  <a id="boardNav" class="current" data-board="iron" href="?board=iron"><svg class="ico"><use href="#i-anvil"/></svg>打铁榜</a>
+  <a data-board="bronze" href="?board=bronze"><svg class="ico"><use href="#i-medal"/></svg>打铜榜</a>
+  <a data-board="silver" href="?board=silver"><svg class="ico"><use href="#i-medal"/></svg>打银榜</a>
+  <a data-board="gold" href="?board=gold"><svg class="ico"><use href="#i-medal"/></svg>打金榜</a>
+  <a data-board="events" id="eventsNav" href="?board=events">赛站一览</a>
+ </nav>
+ <div class="navright"><span>数据截至 2026.12.25</span><button id="help"><svg class="ico"><use href="#i-help"/></svg>统计说明</button></div>
 </div></header>
 <main class="wrap">
  <div class="hero" id="hero"><div class="intro"><div class="eyebrow"><i></i><i></i><i></i>2024 – 2026 <span>赛季</span></div>
- <h1 id="heading">个人打铁榜</h1><div id="summary"></div></div>
+ <h1 id="heading">个人打铁榜</h1><div id="summary" aria-live="polite"></div></div>
  <svg class="heroart" viewBox="0 0 500 210" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
 <defs>
  <pattern id="inkDots" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.05" fill="#64748e" opacity=".45"/></pattern>
@@ -314,6 +360,54 @@ footer{padding:18px 15px;font-size:11px}footer>span:first-child{display:none}
 <path d="M262 105h19m-111 76h18m145 0h32m-244-5h21M332 35l20-10" stroke="#273650" stroke-width="2"/>
 </g></svg>
 
+ <svg class="heroart medalart" aria-hidden="true" viewBox="0 0 500 210" xmlns="http://www.w3.org/2000/svg" fill="none">
+<defs>
+ <linearGradient id="edgeMetal" x1=".16" y1=".05" x2=".84" y2="1">
+  <stop stop-color="var(--pale)"/><stop offset=".26" stop-color="var(--shine)"/><stop offset=".56" stop-color="var(--metal)"/><stop offset=".8" stop-color="var(--pale)"/><stop offset="1" stop-color="var(--metal)"/>
+ </linearGradient>
+ <linearGradient id="faceMetal" x1=".3" y1="0" x2=".74" y2="1">
+  <stop stop-color="var(--metal)"/><stop offset=".7" stop-color="var(--shine)"/><stop offset="1" stop-color="var(--pale)"/>
+ </linearGradient>
+ <clipPath id="inside"><circle cx="257" cy="122" r="49"/></clipPath>
+</defs>
+<path d="M35 147 227 31h127l92 57-157 96H68Z" fill="url(#inkDots)" opacity=".52"/>
+<path d="M19 28h168v158H19z" fill="url(#shade)"/>
+<g stroke="#c8d2de" stroke-width="1.55">
+ <path d="m59 150 110-68m-47 6 83-51m-64 132 60-36m-40 22 35-21m112 1 101-60m-83 63 105-63m-66 77 44-26m-32 19 70-42m-311 9 65-39"/>
+</g>
+<path d="M115 187h261l-18 4H98z" fill="#dbe1eb"/><path d="M155 187l41-7h103l33 7Z" fill="#acbccc"/>
+<path d="M146 185h225m-55-4h27m-219 0h19" stroke="#2c3952" stroke-width="2"/>
+<g stroke="#17243a" stroke-linejoin="round" stroke-width="4">
+ <path d="M219 94 295 17h58l-77 90Z" fill="#344868"/>
+ <path d="M297 21h19l-56 62h-19Z" fill="#637799" stroke="none"/>
+ <path d="m274 63 36-43h13l-45 56z" fill="var(--metal)" stroke="none"/>
+ <path d="m183 16 62 74 44-18-52-56Z" fill="#24334c"/>
+ <path d="m188 19 36 45 36-3-36-42Z" fill="#435a7b" stroke="none"/>
+ <path d="m202 18 39 46 15-2-39-44z" stroke="none" fill="var(--metal)"/>
+ <path d="m182 16 57 3m46 5 12-7h56" stroke-width="2"/>
+ <rect x="228" y="53" width="59" height="26" rx="9" fill="var(--metal)"/>
+ <rect x="237" y="60" width="41" height="10" rx="4" fill="#35445f" stroke-width="2"/>
+</g>
+<g transform="rotate(-10 257 122)">
+ <circle cx="263" cy="125" r="63" fill="var(--deep)" stroke="#152136" stroke-width="4"/>
+ <circle cx="257" cy="122" r="62" fill="url(#edgeMetal)" stroke="#152136" stroke-width="4"/>
+ <circle cx="257" cy="122" r="55.5" stroke="var(--deep)" stroke-width="2" stroke-dasharray="1.2 4"/>
+ <circle cx="257" cy="122" r="50" fill="url(#faceMetal)" stroke="var(--deep)" stroke-width="3"/>
+ <g clip-path="url(#inside)" opacity=".32" fill="#fff">
+  <path d="m184 152 121-91h22l-134 98Zm15 7 133-93v6l-122 92Zm43 24 83-63v23l-80 52Z"/>
+ </g>
+ <path d="m258 86 12 24 27 4-20 20 4 27-23-13-24 13 5-27-20-20 27-4Z" fill="var(--deep)"/>
+ <path d="m257 83 12 24 27 4-20 19 4 27-23-13-24 13 5-27-20-19 27-4Z" fill="var(--pale)" stroke="#233047" stroke-width="3.5" stroke-linejoin="round"/>
+ <path d="m257 88 1 36 9-15Zm32 25-31 11 16 5Zm-13 39-18-28-1 18Zm-39 0 21-28-18 5Zm-12-39 33 11-12-15Z" fill="var(--metal)"/>
+ <circle cx="257" cy="122" r="46.5" stroke="var(--pale)" stroke-width="1.75"/>
+</g>
+<g fill="var(--metal)">
+ <path d="M152 47q0 20 18 21-18 2-18 23-2-20-20-23 18-1 20-21Zm206 61q0 17 16 18-16 2-16 20-2-18-17-20 15-1 17-18ZM379 32q0 11 11 12-11 1-11 12-1-11-12-12 11 0 12-12Zm-248 99q0 11 11 12-11 1-11 12-2-11-12-12 10-1 12-12Z"/>
+ <path d="m168 100 21 7-36-4Zm12-38 14 21-5-22Zm160 11 17-24 5 9Zm-10 19 33-14-17 13ZM168 151l19-20-9 19ZM306 191l18-13-1 9ZM95 109l10-9-1 9z"/>
+</g>
+<path d="m125 116 31-5m199-12 36-15m-272 78 13-5m195-1 12 7" stroke="var(--deep)" stroke-width="2.75" stroke-linecap="round"/>
+</svg>
+
  </div>
  <section class="board" id="board">
  <div class="bar" id="bar">
@@ -340,7 +434,16 @@ const awards=['打铁','金牌','银牌','铜牌'],classes=['','gold','silver','
 const ext=(url,txt,cls='')=>'<a class="'+cls+'" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+txt+icon('ext')+'</a>';
 const personURL=id=>'https://cpcfinder.com/student/'+id,rankURL=e=>'https://rl.algoux.cn/ranklist/'+e[3];
 const norm=x=>x.normalize('NFKC').toLowerCase().replace(/\s+/g,'');
+const boards=[
+ {key:'iron',label:'打铁',count:'打铁次数',rate:'打铁率',unit:'次打铁',meter:8},
+ {key:'gold',label:'打金',count:'金牌数',rate:'金牌率',unit:'枚金牌',meter:12},
+ {key:'silver',label:'打银',count:'银牌数',rate:'银牌率',unit:'枚银牌',meter:10},
+ {key:'bronze',label:'打铜',count:'铜牌数',rate:'铜牌率',unit:'枚铜牌',meter:9}
+];
 const query=new URLSearchParams(location.search);
+const byEvent=E.map(()=>[0,0,0,0]);
+for(const g of G)byEvent[g[0]][g[4]]++;
+let awardIndex=0,board=boards[0];
 let kind='',site='',year='',sort='iron',dir=-1,page=1,per=50,tab='people',ranking=[],matches=[],active=[],selected=[],panelID=-1,delay,historyStack=[],currentAll=false;
 const compareZh=new Intl.Collator('zh-CN',{numeric:true,sensitivity:'base'}).compare;
 const recs=P.map(()=>[]);
@@ -354,7 +457,7 @@ function getStats(list){
   tally[g[4]]++;
  }
  const total=tally.reduce((a,b)=>a+b,0);
- return {tally,total,iron:tally[0],rate:total?tally[0]/total:0};
+ const count=tally[awardIndex];return {tally,total,count,rate:total?count/total:0};
 }
 const pct=n=>(n*100).toFixed(1).replace(/\.0$/,'')+'%';
 const displayDate=d=>d.replaceAll('-','.');
@@ -372,16 +475,17 @@ function countSummary(stats){
 function buildRank(){
  clearTimeout(delay);
  active=site===''?filterEvents():[+site];
- const allow=new Set(active);ranking=[];let irons=0;selected=[];
+ const allow=new Set(active);ranking=[];let sum=0;selected=[];
  for(let id=0;id<P.length;id++){
-  let list=recs[id].filter(j=>allow.has(G[j][0]));
+  const list=recs[id].filter(j=>allow.has(G[j][0]));
   if(!list.length)continue;
-  const a={id,...getStats(list),list};ranking.push(a);selected[id]=a;irons+=a.iron;
+  const a={id,...getStats(list),list};selected[id]=a;
+  if(awardIndex!==0&&a.count===0)continue;
+  ranking.push(a);sum+=a.count;
  }
- ranking.sort((a,b)=>b.iron-a.iron||compareZh(S[P[a.id][1]],S[P[b.id][1]])||compareZh(P[a.id][0],P[b.id][0])||a.id-b.id);
- ranking.forEach((r,i)=>{r.rank=i&&ranking[i-1].iron===r.iron?ranking[i-1].rank:i+1;r.order=i});
-
- countSummary([['people',ranking.length,'名选手'],['flag',active.length,'个赛站'],['anvil',irons,'次打铁']]);
+ ranking.sort((a,b)=>b.count-a.count||compareZh(S[P[a.id][1]],S[P[b.id][1]])||compareZh(P[a.id][0],P[b.id][0])||a.id-b.id);
+ ranking.forEach((r,i)=>{r.rank=i&&ranking[i-1].count===r.count?ranking[i-1].rank:i+1;r.order=i});
+ countSummary([['people',ranking.length,'名选手'],['flag',active.length,'个赛站'],[awardIndex?'medal':'anvil',sum,board.unit]]);
  searchRows();
 }
 function searchRows(){
@@ -394,7 +498,8 @@ function searchRows(){
  page=1;orderRows();
 }
 function orderRows(){
- matches.sort((a,b)=>dir*(a[sort]-b[sort])||a.order-b.order);render();
+ const field=sort===board.key?'count':sort;
+ matches.sort((a,b)=>dir*(a[field]-b[field])||a.order-b.order);render();
 }
 function sortBtn(k,cap){
  return '<button data-sort="'+k+'" title="按'+cap.replace(/<[^>]+>/g,'')+'排序">'+cap+icon(sort===k?'arrow':'sort',sort===k&&dir===1?'turn':'')+'</button>';
@@ -406,18 +511,18 @@ function personLink(id){
  let [name,,uid]=P[id];return uid?'<a title="在 CPC Finder 打开'+esc(name)+'的主页" href="'+personURL(uid)+'" target="_blank" rel="noopener noreferrer"><span>'+esc(name)+'</span>'+icon('ext')+'</a>':'<button class="local" data-id="'+id+'" title="查看本地记录">'+esc(name)+'</button>'
 }
 function render(){
- const th=(key,title)=>'<th scope="col" class="'+(key==='rate'?'pct':key)+(sort===key?' active':'')+'"'+(sort===key?' aria-sort="'+(dir===1?'ascending':'descending')+'"':'')+'>'+title+'</th>';
- $('columns').innerHTML='<tr>'+th('rk','排名')+th('who','选手')+th('school','学校')+th('iron',sortBtn('iron','打铁次数'))+th('total',sortBtn('total','<span>参赛<span class="wide">场次</span></span>'))+th('rate',sortBtn('rate','打铁率'))+th('awards','金 / 银 / 铜')+th('act','<span class="wide">记录</span>')+'</tr>';
- const hasQuery=norm($('search').value)!=='',hasFilter=year||site||kind||hasQuery||sort!=='iron'||dir!==-1;
+ const th=(key,title)=>'<th scope="col" class="'+(key==='rate'?'pct':key===board.key?'iron':key)+(sort===key?' active':'')+'"'+(sort===key?' aria-sort="'+(dir===1?'ascending':'descending')+'"':'')+'>'+title+'</th>';
+ $('columns').innerHTML='<tr>'+th('rk','排名')+th('who','选手')+th('school','学校')+th(board.key,sortBtn(board.key,board.count))+th('total',sortBtn('total','<span>参赛<span class="wide">场次</span></span>'))+th('rate',sortBtn('rate',board.rate))+th('awards','金 / 银 / 铜')+th('act','<span class="wide">记录</span>')+'</tr>';
+ const hasQuery=norm($('search').value)!=='',hasFilter=year||site||kind||hasQuery||sort!==board.key||dir!==-1;
  $('infoBar').hidden=!hasFilter;
- $('infoBar').innerHTML=(hasQuery?'找到 '+fmt(matches.length)+' 名选手，保留筛选前的打铁排名':(site!==''?E[+site][0].slice(0,4)+' '+level(E[+site]):[year,kind].filter(Boolean).join(' '))+' · '+fmt(matches.length)+' 名选手').replace(/^ · /,'')+'<button data-reset>重置筛选</button>';
+ $('infoBar').innerHTML=(hasQuery?'找到 '+fmt(matches.length)+' 名选手，保留当前'+board.label+'榜的排名':(site!==''?E[+site][0].slice(0,4)+' '+level(E[+site]):[year,kind].filter(Boolean).join(' '))+' · '+fmt(matches.length)+' 名选手').replace(/^ · /,'')+'<button data-reset>重置筛选</button>';
  const start=(page-1)*per;const list=matches.slice(start,start+per);
- $('rows').innerHTML=list.map(({id,rank,iron,total,rate,tally})=>{
-  const [name,u]=P[id],school=esc(S[u]),meter=Array.from({length:8},(_,i)=>'<i'+(i<iron?' class="lit"':'')+'></i>').join('');
-  return '<tr data-view="'+id+'"><td class="rk'+(rank<=3&&iron?' top':'')+'">'+rank+'</td><td class="who">'+personLink(id)+'<small class="phone cut">'+school+'</small></td><td class="school"><span title="'+school+'">'+school+'</span></td><td class="iron"><div class="meter"><strong>'+iron+'</strong><span aria-hidden="true">'+meter+'</span></div></td><td class="total">'+total+'</td><td class="pct">'+pct(rate)+'</td><td class="awards">'+medals(tally)+'</td><td class="act"><button data-id="'+id+'" aria-label="查看'+esc(name)+'的战绩"><span>战绩</span>'+icon('next')+'</button></td></tr>'
+ $('rows').innerHTML=list.map(({id,rank,count,total,rate,tally})=>{
+  const [name,u]=P[id],school=esc(S[u]),meter=Array.from({length:board.meter},(_,i)=>'<i'+(i<count?' class="lit"':'')+'></i>').join('');
+  return '<tr data-view="'+id+'"><td class="rk'+(rank<=3&&count?' top':'')+'">'+rank+'</td><td class="who">'+personLink(id)+'<small class="phone cut">'+school+'</small></td><td class="school"><span title="'+school+'">'+school+'</span></td><td class="iron"><div class="meter"><strong>'+count+'</strong><span aria-hidden="true">'+meter+'</span></div></td><td class="total">'+total+'</td><td class="pct">'+pct(rate)+'</td><td class="awards">'+medals(tally)+'</td><td class="act"><button data-id="'+id+'" aria-label="查看'+esc(name)+'的战绩"><span>战绩</span>'+icon('next')+'</button></td></tr>'
  }).join('');
  $('empty').hidden=!!list.length;
- $('empty').innerHTML='<b>没有找到匹配的选手</b><button data-reset>清除搜索和筛选</button>';
+ $('empty').innerHTML='<b>'+(awardIndex?'当前范围内没有符合条件的'+awards[awardIndex]+'选手':'没有找到匹配的选手')+'</b><button data-reset>清除搜索和筛选</button>';
  $('export').disabled=!matches.length;
  pages()
 }
@@ -438,24 +543,47 @@ function gotoPage(n){
  page=n;render();$('board').scrollIntoView({block:'start'})
 }
 function reset(){
- site=year=kind='';sort='iron';dir=-1;$('year').value='';$('search').value='';updateFilters();
+ site=year=kind='';sort=board.key;dir=-1;$('year').value='';$('search').value='';updateFilters();
 }
 function updateFilters(){
  for(const b of $('series').children){b.classList.toggle('on',b.dataset.kind===kind);b.setAttribute('aria-pressed',b.dataset.kind===kind)}
  makeSite();buildRank()
 }
-function viewMode(next){
- tab=next;
- const main=next==='people';
- $('rankTable').hidden=$('bar').hidden=!main;
- $('eventsView').hidden=main;$('infoBar').hidden=true;
- $('boardNav').classList.toggle('current',main);$('eventsNav').classList.toggle('current',!main);
- $('heading').textContent=main?'个人打铁榜':'赛站一览';
- if(main){buildRank();return}
- countSummary([['flag',E.length,'个赛站'],['people',G.length,'参赛队次'],['anvil',G.filter(g=>!g[4]).length,'队次未获牌']]);
+function currentURL(key,events=false){
+ const url=new URL(location.href);
+ if(key==='iron')url.searchParams.delete('board');else url.searchParams.set('board',key);
+ if(events)url.searchParams.set('view','events');else url.searchParams.delete('view');
+ url.searchParams.delete('q');
+ url.hash='';return url;
+}
+function navigate(key,events=false,push=true){
+ const index=boards.findIndex(o=>o.key===key);
+ awardIndex=index<0?0:index;board=boards[awardIndex];
+ if(push){
+  const url=currentURL(board.key,events);
+  if(url.href!==location.href)history.pushState(null,'',url.href);
+ }
+ if($('panel').open)$('panel').close();
+ clearTimeout(delay);
+ tab=events?'events':'people';sort=board.key;dir=-1;
+ document.body.dataset.board=board.key;
+
+ $('rankTable').hidden=$('bar').hidden=events;
+ $('eventsView').hidden=!events;$('infoBar').hidden=true;
+ $('eventsNav').href=currentURL(board.key,true).href;
+ for(const link of document.querySelectorAll('nav a')){
+  const chosen=link.dataset.board===(events?'events':board.key);
+  link.classList.toggle('current',chosen);
+  if(chosen)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');
+ }
+ const title=events?'赛站一览':'个人'+board.label+'榜';
+ $('heading').textContent=title;document.title=title+' · XCPC 2024–2026';
+ if(!events){updateFilters();return}
+ const eventCount=i=>byEvent[i][awardIndex];
+ countSummary([['flag',E.length,'个赛站'],['people',G.length,'参赛队次'],[awardIndex?'medal':'anvil',G.filter(g=>g[4]===awardIndex).length,awardIndex?'队次获'+awards[awardIndex]:'队次未获牌']]);
  $('eventsView').innerHTML=['2026','2025','2024'].map(y=>{
   let ls=E.map((e,i)=>[e,i]).filter(([e])=>e[0].startsWith(y));
-  return '<h3>'+y+' 赛季<span>'+ls.length+' 站</span></h3>'+ls.map(([e,i])=>'<div class="eventline"><span class="snum">'+displayDate(e[0])+'</span><button data-event="'+i+'">'+level(e)+icon('next')+'</button><span><b>'+e[5]+'</b>支队伍</span><span class="hot"><b>'+e[6]+'</b>队打铁</span><span><b>'+fmt(e[7])+'</b>名选手</span><div class="links">'+ext(rankURL(e),'榜单')+(e[4]?ext('https://cpcfinder.com/contest/'+e[4],'Finder'):'')+(e[8][0]?ext(e[8][0][1],e[8][0][0]):'')+'</div></div>').join('')
+  return '<h3>'+y+' 赛季<span>'+ls.length+' 站</span></h3>'+ls.map(([e,i])=>'<div class="eventline"><span class="snum">'+displayDate(e[0])+'</span><button data-event="'+i+'">'+level(e)+icon('next')+'</button><span><b>'+e[5]+'</b>支队伍</span><span class="hot"><b>'+eventCount(i)+'</b>队'+(awardIndex?'获'+awards[awardIndex]:'打铁')+'</span><span><b>'+fmt(e[7])+'</b>名选手</span><div class="links">'+ext(rankURL(e),'榜单')+(e[4]?ext('https://cpcfinder.com/contest/'+e[4],'Finder'):'')+(e[8][0]?ext(e[8][0][1],e[8][0][0]):'')+'</div></div>').join('')
  }).join('')
 }
 const notes=['','北京总部最终名单第 270 名，获铜牌。按最终名单修正第三方记录。','总部名单里出现同名队伍的重复名次。该队按学校、队员和现场榜成绩核对，按未获牌计算。','西安站铜牌线出现同分。按队伍实际奖项计入，未根据并列名次推断奖牌。','原始提交记录包含编译错误，计作实际参赛。','同一组三人被列在同日同时段的两场比赛中。两条均保留，合计时当天只计一场，分站查询各按本站名单显示。'];
@@ -467,39 +595,52 @@ function showPerson(id,all=false){
  if(!P[id])return;
  const [name,u,uid,alts]=P[id],sel=selected[id],limited=!!(year||site||kind)&&!!sel;
  all=all||!limited;currentAll=all;
- const list=all?recs[id]:sel.list,{total,iron,rate,tally}=getStats(list);
+ const list=all?recs[id]:sel.list,{total,count,rate,tally}=getStats(list);
  const mark=site!==''?E[+site][0].slice(0,4)+' '+level(E[+site]):[year,kind].filter(Boolean).join(' ');
  let html='<div class="detailtop"><div><h2>'+esc(name)+'</h2><p>'+esc(S[u])+'</p></div>'+(uid?ext(personURL(uid),'CPC Finder','profile'):'<span class="subtle">暂无可核实的 CPC Finder 主页</span>')+'</div>';
  if(alts.length)html+='<div class="links">其他同人记录 '+alts.map((q,i)=>ext(personURL(q),'主页 '+(i+2))).join('')+'</div>';
- html+='<div class="pmeta"><div><b>'+iron+'</b>打铁次数</div><div><b>'+total+'</b>参赛场次</div><div><b>'+pct(rate)+'</b>打铁率</div><div>'+medals(tally)+'金 / 银 / 铜</div></div>';
+ html+='<div class="pmeta"><div><b>'+count+'</b>'+board.count+'</div><div><b>'+total+'</b>参赛场次</div><div><b>'+pct(rate)+'</b>'+board.rate+'</div><div>'+medals(tally)+'金 / 银 / 铜</div></div>';
  html+='<div class="detailhead"><b>参赛记录</b>'+(limited?'<button class="morelink" data-scope="'+(all?'filtered':'all')+'">'+(all?'仅看当前筛选':'查看全部赛季')+'</button>':'')+'</div><div class="subtle">'+(all?'2024 – 2026 赛季':esc(mark))+' · 按比赛日期从近到远</div>';
+ if(list.length>count&&count)html+='<button id="matchOnly" aria-pressed="false">只看'+awards[awardIndex]+'记录（'+count+'）</button>';
  for(const j of list){
   const [idx,tm,r,ac,award,mem,note,un]=G[j],e=E[idx];
   const mates=mem.filter(m=>m!==id).map(m=>'<button data-id="'+m+'">'+esc(P[m][0])+'</button>').join('、');
-  html+='<article class="record"><div class="headline">'+ext(rankURL(e),level(e))+'<small>'+displayDate(e[0])+'</small><span class="result r'+award+'">'+awards[award]+'</span></div><p><span>成绩</span><span>正式队第 <b>'+r+'</b> 名　·　通过 <b>'+ac+'</b> 题</span></p><p><span>队名</span><span>'+esc(tm)+'</span></p>'+(un!==u?'<p><span>学校</span><span>'+esc(S[un])+'</span></p>':'')+'<p><span>队友</span><span>'+(mates||'未列其他队员')+'</span></p>'+(note?'<div class="tag">'+notes[note]+'</div>':'')+'</article>';
+  html+='<article class="record" data-match="'+(award===awardIndex)+'"><div class="headline">'+ext(rankURL(e),level(e))+'<small>'+displayDate(e[0])+'</small><span class="result r'+award+'">'+awards[award]+'</span></div><p><span>成绩</span><span>正式队第 <b>'+r+'</b> 名　·　通过 <b>'+ac+'</b> 题</span></p><p><span>队名</span><span>'+esc(tm)+'</span></p>'+(un!==u?'<p><span>学校</span><span>'+esc(S[un])+'</span></p>':'')+'<p><span>队友</span><span>'+(mates||'未列其他队员')+'</span></p>'+(note?'<div class="tag">'+notes[note]+'</div>':'')+'</article>';
  }
  if(!uid)html+='<p class="subtle">该选手没有可确认的独立主页，点击赛站名称可以查看原榜。</p>';
  if(historyStack.length)html='<button id="backProfile" class="subtle">'+icon('back')+' 返回 '+esc(P[historyStack[historyStack.length-1][0]][0])+' 的战绩</button>'+html;
  openPanel('选手战绩',html,id)
 }
 function help(){
- openPanel('统计说明','<div class="rules"><h3>统计范围</h3><p>截至 2026 年 12 月 25 日，收录 2024、2025、2026 赛季各 11 场比赛，包括中国内地 ICPC 区域赛、2024 和 2025 香港站，以及 CCPC 普通分站赛。2026 赛季香港站尚未举行。排除网络赛、邀请赛、专场、总决赛和打星队。</p><h3>怎样算一次打铁？</h3><p>正式队有提交且未获金银铜牌，每名参赛队员记一次。优胜奖、参赛奖和 Honorable Mention 都计作打铁。编译错误也是提交，未交过代码的队伍不计。教练不参与排名。</p><h3>排名与查找</h3><p>打铁次数相同则并列，同分按学校、姓名排列。选择赛事、赛季或赛站会重算排名。搜索姓名、学校或队名只缩小显示范围。点击列名可以排序，名次始终按打铁次数计算。打铁率为打铁次数除以参赛场次。</p><h3>选手身份</h3><p>结合 CPC Finder 编号、学校、姓名与队友核对。未能确认的主页只展示本地记录。不同校区、外文姓名、转学或同名情况仍可能造成拆分或误合并。站外选手主页包含更多赛事，统计范围可能不同。</p><h3>例外记录</h3><p>2024 昆明按北京总部最终名单，未收录的队伍不计。2024 上海有两组同名队的奖项冲突，采用现场成绩榜和 CPC Finder 一致的结果。2026 长春合并了同一队的两个座位号。2025 年 11 月 16 日北华大学同一阵容在两站同时列名，详情保留两份记录，合计按一场算。相关记录都在战绩中标注。</p><h3>数据来源</h3><p class="links">'+[['https://cpcfinder.com/','CPC Finder'],['https://rl.algoux.cn/collection/official','RankLand'],['https://board.xcpcio.com/','XCPCIO'],['https://icpc.pku.edu.cn/hjmd/index.htm','ICPC 北京总部'],['https://ccpc.io/award','CCPC 获奖名单'],['https://ccpc.io/rank','CCPC 榜单']].map(([url,t])=>ext(url,t)).join('')+'</p><p>在“赛站一览”可打开各站成绩榜。页面包含本地数据快照，外部链接需要网络连接。</p></div>')
+ openPanel('统计说明','<div class="rules"><h3>统计范围</h3><p>截至 2026 年 12 月 25 日，收录 2024、2025、2026 赛季各 11 场比赛，包括中国内地 ICPC 区域赛、2024 和 2025 香港站，以及 CCPC 普通分站赛。2026 赛季香港站尚未举行。排除网络赛、邀请赛、专场、总决赛和打星队。</p><h3>怎样算一次打铁？</h3><p>正式队有提交且未获金银铜牌，每名参赛队员记一次。优胜奖、参赛奖和 Honorable Mention 都计作打铁。编译错误也是提交，未交过代码的队伍不计。教练不参与排名。</p><h3>排名与查找</h3><p>每个奖牌榜只列获得过该奖牌的选手。金、银、铜分别按对应奖牌的实际数量排名，每名队员每场最多记一枚。打铁榜保留所有参赛选手。次数相同的选手并列，按学校、姓名展示。选择赛事、赛季或赛站会重算排名。搜索姓名、学校或队名只缩小显示范围。点击列名可以排序，名次始终按当前榜单的次数计算。比例按该结果的次数除以同一范围内的全部参赛场次计算。</p><h3>选手身份</h3><p>结合 CPC Finder 编号、学校、姓名与队友核对。未能确认的主页只展示本地记录。不同校区、外文姓名、转学或同名情况仍可能造成拆分或误合并。站外选手主页包含更多赛事，统计范围可能不同。</p><h3>例外记录</h3><p>2024 昆明按北京总部最终名单，未收录的队伍不计。2024 上海有两组同名队的奖项冲突，采用现场成绩榜和 CPC Finder 一致的结果。2026 长春合并了同一队的两个座位号。2025 年 11 月 16 日北华大学同一阵容在两站同时列名，详情保留两份记录，合计按一场算。相关记录都在战绩中标注。</p><h3>数据来源</h3><p class="links">'+[['https://cpcfinder.com/','CPC Finder'],['https://rl.algoux.cn/collection/official','RankLand'],['https://board.xcpcio.com/','XCPCIO'],['https://icpc.pku.edu.cn/hjmd/index.htm','ICPC 北京总部'],['https://ccpc.io/award','CCPC 获奖名单'],['https://ccpc.io/rank','CCPC 榜单']].map(([url,t])=>ext(url,t)).join('')+'</p><p>在“赛站一览”可打开各站成绩榜。页面包含本地数据快照，外部链接需要网络连接。</p></div>')
 }
 function download(){
  const safe=val=>{let s=String(val);if(/^[=+@\-\t\r]/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"'};
- const lines=[['打铁排名','选手','学校','打铁次数','参赛场次','打铁率','金牌','银牌','铜牌','CPC Finder 主页']];
- for(const r of matches){const p=P[r.id];lines.push([r.rank,p[0],S[p[1]],r.iron,r.total,pct(r.rate),...r.tally.slice(1),p[2]?personURL(p[2]):''])}
+ const lines=[[board.label+'排名','选手','学校',board.count,'参赛场次',board.rate,...[0,1,2,3].filter(i=>i!==awardIndex).map(i=>boards[i].count),'CPC Finder 主页']];
+ for(const r of matches){const p=P[r.id];lines.push([r.rank,p[0],S[p[1]],r.count,r.total,pct(r.rate),...r.tally.filter((v,i)=>i!==awardIndex),p[2]?personURL(p[2]):''])}
  const blob=new Blob(['\uFEFF'+lines.map(a=>a.map(safe).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8;'}),link=document.createElement('a');
- link.href=URL.createObjectURL(blob);link.download='XCPC个人打铁榜-'+(year||'2024-2026')+(kind?'-'+kind:'')+(site!==''?'-'+level(E[+site]):'')+'.csv';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),2000)
+ link.href=URL.createObjectURL(blob);link.download='XCPC个人'+board.label+'榜-'+(year||'2024-2026')+(kind?'-'+kind:'')+(site!==''?'-'+level(E[+site]):'')+'.csv';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),2000)
 }
 $('search').oninput=()=>{clearTimeout(delay);delay=setTimeout(searchRows,65)};
 $('clear').onclick=()=>{$('search').value='';searchRows();$('search').focus()};
 $('year').onchange=e=>{year=e.target.value;site='';updateFilters()};
 $('site').onchange=e=>{site=e.target.value;buildRank()};
 $('export').onclick=download;$('help').onclick=help;
-$('boardNav').onclick=()=>{if(tab!=='people')viewMode('people')};
-$('eventsNav').onclick=()=>viewMode('events');
-document.querySelector('.brand').onclick=e=>{e.preventDefault();reset();viewMode('people');scrollTo(0,0)};
+document.querySelector('nav').onclick=e=>{
+ const link=e.target.closest('a[data-board]');
+ if(!link||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.button!==0)return;
+ e.preventDefault();
+ const k=link.dataset.board;
+ navigate(k==='events'?board.key:k,k==='events');
+};
+document.querySelector('.brand').onclick=e=>{
+ e.preventDefault();site=year=kind='';$('year').value='';$('search').value='';navigate('iron');scrollTo(0,0)
+};
+window.addEventListener('popstate',()=>{
+ const q=new URLSearchParams(location.search);
+ if(q.has('q'))$('search').value=q.get('q');
+ navigate(q.get('board'),q.get('view')==='events',false);
+});
 $('close').onclick=()=>$('panel').close();
 $('panel').onclick=e=>{if(e.target===$('panel')&&e.clientX<$('panel').getBoundingClientRect().left)$('panel').close()};
 document.addEventListener('keydown',e=>{
@@ -513,6 +654,12 @@ document.addEventListener('click',e=>{
  const b=e.target.closest('button'),tr=e.target.closest('[data-view]');
  if(!b&&!tr)return;
  const d=b?b.dataset:{};
+ if(b?.id==='matchOnly'){
+  const only=b.getAttribute('aria-pressed')==='false';
+  b.setAttribute('aria-pressed',String(only));
+  for(const a of document.querySelectorAll('#detail .record[data-match="false"]'))a.hidden=only;
+  return;
+ }
  if(b?.id==='backProfile'){
   const [prev,all,scroll]=historyStack.pop();showPerson(prev,all);$('detail').scrollTop=scroll;return
  }
@@ -525,10 +672,10 @@ document.addEventListener('click',e=>{
  if(d.sort){if($('board').getBoundingClientRect().top<0)$('board').scrollIntoView();dir=d.sort===sort?-dir:-1;sort=d.sort;page=1;orderRows()}
  if(d.page)gotoPage(Number(d.page));
  if(d.scope)showPerson(panelID,d.scope==='all');
- if(d.event!=null){site=d.event;kind=year='';$('year').value='';$('search').value='';sort='iron';dir=-1;viewMode('people');updateFilters();scrollTo(0,0)}
+ if(d.event!=null){site=d.event;kind=year='';$('year').value='';$('search').value='';navigate(board.key);scrollTo(0,0)}
 });
 if(query.has('q'))$('search').value=query.get('q');
-updateFilters();
+navigate(query.get('board'),query.get('view')==='events',false);
 
 </script>
 </body></html>
